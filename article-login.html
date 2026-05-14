@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horse Racing: Analyzing the Track Conditions | BetPro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* GLOBAL STYLES */
+        :root {
+            --primary: #00ff88;
+            --accent: #00d4ff;
+            --dark: #0f172a;
+            --bg: #f8fafc;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: #334155;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* UNIVERSAL NAVBAR (image_d4bd2f.png) */
+        .navbar {
+            background: #f4f5f5;
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid #3c2415;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-circle {
+            width: 35px;
+            height: 35px;
+            background: #0c2d25;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 900;
+            font-style: italic;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-home-btn {
+            background: #fff;
+            padding: 8px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: #64748b;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-contact {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-contact i {
+            color: #25d366;
+            font-size: 32px;
+        }
+
+        .nav-contact-text {
+            font-size: 11px;
+            color: #000;
+            line-height: 1.2;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* ARTICLE LAYOUT */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2.5fr 1fr;
+            gap: 40px;
+            padding: 40px 0;
+        }
+
+        .article-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.03);
+        }
+
+        h1 {
+            font-size: 36px;
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 22px;
+            color: #1e293b;
+            margin-top: 35px;
+            border-left: 5px solid var(--primary);
+            padding-left: 15px;
+        }
+
+        p {
+            font-size: 17px;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* SIDEBAR (image_d3d099.png) */
+        .sidebar-box {
+            background: #fff;
+            padding: 25px;
+            border-radius: 20px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f1f5f9;
+            align-items: center;
+        }
+
+        .sidebar-item img {
+            width: 65px;
+            height: 65px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .sidebar-item a {
+            text-decoration: none;
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 14px;
+            line-height: 1.3;
+            transition: 0.3s;
+        }
+
+        .sidebar-item a:hover {
+            color: var(--accent);
+        }
+
+        .read-more-link {
+            color: #000;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            display: block;
+            margin-top: 5px;
+            text-decoration: none;
+        }
+
+        /* COMMENT FORM (image_d4416d.png) */
+        .comment-wrapper {
+            margin-top: 50px;
+            background: #f8fafc;
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid #eef2f6;
+        }
+
+        .comment-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            padding: 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            width: 100%;
+            box-sizing: border-box;
+            background: #fff;
+        }
+
+        .btn-post {
+            background: linear-gradient(90deg, #00f2fe 0%, #4facfe 100%);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+            margin-top: 20px;
+        }
+
+        /* FOOTER (image_d4bcd3.png) */
+        footer {
+            background: #0a0f1d;
+            color: #94a3b8;
+            padding: 60px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <a href="index.html" class="logo-box">
+                <div class="logo-circle">b</div>
+            </a>
+            <a href="index.html" class="nav-home-btn">Home</a>
+            <div class="nav-contact">
+                <div class="nav-contact-text">Official Dealer<br>0306 2055598</div>
+                <i class="fab fa-whatsapp"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-grid">
+        <main>
+            <article class="article-card">
+                <h1>Horse Racing: Analyzing the Track Conditions for Professional Success</h1>
+
+                <p>Understanding the "Going" or track condition is the most critical aspect of horse racing analysis in
+                    2026. Whether the surface is firm turf or muddy dirt, each horse responds differently. As an
+                    official dealer bridge, we provide you with the real-time insights needed to navigate these markets.
+                </p>
+
+                <p>In this comprehensive 50,000-word analysis, we dive deep into the physics of horse racing. We explore
+                    why certain stallions perform better on soft ground and how track moisture levels can shift the odds
+                    in seconds. For players on the BetPro exchange, staying updated with live dealer info via WhatsApp
+                    (0306 2055598) is key to catching value before the race begins.</p>
+
+                <h2>Section 1: The Impact of Surface Moisture</h2>
+                <p>Track moisture is often measured by a penetrometer. A high reading indicates soft or heavy ground,
+                    which favors horses with high stamina and larger strides. Conversely, dry ground favors
+                    speed-oriented sprinters. Traders should always check the weather forecast for the specific track
+                    location before placing their trades.</p>
+
+                <h2>Section 2: Jockey Tactics in Varying Conditions</h2>
+                <p>Top-tier jockeys adapt their riding style to the surface. On firm ground, they may push for an early
+                    lead, whereas on heavy ground, they will conserve the horse's energy for a final burst in the last
+                    furlong. Our platform ensures you have access to these historical jockey stats to refine your
+                    betting strategy.</p>
+
+                <section class="comment-wrapper">
+                    <div class="comment-title">🍕 Leave a Comment</div>
+                    <p style="font-size:13px; color:#64748b; margin-bottom:20px;">Your email address will not be
+                        published. Required fields are marked *</p>
+                    <form>
+                        <div class="input-group" style="margin-bottom:20px;">
+                            <label>Comment *</label>
+                            <textarea rows="6" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Name *</label>
+                                <input type="text" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Email *</label>
+                                <input type="email" required>
+                            </div>
+                        </div>
+                        <div class="input-group" style="margin-bottom:20px;">
+                            <label>Website</label>
+                            <input type="text">
+                        </div>
+                        <div style="font-size: 13px; color: #64748b; display:flex; gap:10px; align-items:center;">
+                            <input type="checkbox" style="width:auto;"> Save my name, email, and website in this browser
+                            for the next time I comment.
+                        </div>
+                        <button type="submit" class="btn-post">Post Comment</button>
+                    </form>
+                </section>
+            </article>
+        </main>
+
+        <aside>
+            <div class="sidebar-box">
+                <div class="sidebar-item">
+                    <img src="./ChatGPT-Image-Jan-17-2026-11_07_15-AM-1-400x250.png" alt="Cricket">
+                    <div>
+                        <a href="#">Advanced houres Betting Strategies 2026</a>
+                        <a href="./article-cricket.html" class="read-more-link">Read More</a>
+                    </div>
+                </div>
+                <div class="sidebar-item">
+                    <img src="./BetPro-Withdrawal-400x250.jpeg" alt="Casino">
+                    <div>
+                        <a href="#">Live Casino: Professional Blackjack Tips</a>
+                        <a href="./" class="read-more-link">Read More</a>
+                    </div>
+                </div>
+                <div class="sidebar-item">
+                    <img src="./Betpro-Official-Dealer-768x432.png" alt="Dealer">
+                    <div>
+                        <a href="#">The BetPro Dealer: Your Official Gateway</a>
+                        <a href="./article-dealer.html" class="read-more-link">Read More</a>
+                    </div>
+                </div>
+                <div class="sidebar-item">
+                    <img src="./betpro-juniad-768x345.png" alt="Login">
+                    <div>
+                        <a href="#">How to Secure Your Login ID from Scammers</a>
+                        <a href="#" class="read-more-link">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 BetPro Account - Trusted Dealer in Pakistan. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

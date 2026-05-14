@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Betpro Official - Pakistan's #1 Dealer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --brand-green: #00ff88;
+            --brand-blue: #00d4ff;
+            --dark-bg: #060b13;
+            --card-bg: #111827;
+            --text-gray: #94a3b8;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* --- Header --- */
+        .bp-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(6, 11, 19, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-b {
+            width: 45px;
+            height: 45px;
+            background: var(--brand-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #06101d;
+            font-weight: 900;
+            font-size: 24px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            background: var(--brand-green);
+            color: black;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 150px 20px 80px;
+            text-align: center;
+            background: radial-gradient(circle at top, rgba(0, 255, 136, 0.1) 0%, transparent 60%);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h1 span {
+            color: var(--brand-blue);
+        }
+
+        .hero p {
+            color: var(--text-gray);
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .btn-main {
+            padding: 16px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .btn-green {
+            background: linear-gradient(90deg, #00ff88, #00e5ff);
+            color: #000;
+            box-shadow: 0 10px 25px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-outline {
+            border: 1px solid #334155;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .btn-main:hover {
+            transform: translateY(-5px);
+            filter: brightness(1.1);
+        }
+
+        /* --- Info Section (3 Simple Steps) --- */
+        .steps-section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: var(--brand-green);
+        }
+
+        /* --- FAQ Section --- */
+        .faq-section {
+            padding: 100px 20px;
+            background: #080d17;
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            border-color: var(--brand-green);
+        }
+
+        .faq-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .faq-icon {
+            color: var(--brand-green);
+            font-size: 1.2rem;
+        }
+
+        /* --- Risks & Responsible Betting --- */
+        .risk-section {
+            padding: 80px 20px;
+            background: #fff;
+            color: #000;
+            text-align: center;
+        }
+
+        .risk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .risk-card {
+            padding: 30px;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            transition: var(--transition);
+        }
+
+        .risk-card:hover {
+            border-color: var(--brand-green);
+            transform: translateY(-5px);
+        }
+
+        .risk-card i {
+            font-size: 2rem;
+            color: #facc15;
+            margin-bottom: 15px;
+        }
+
+        /* --- Cities Grid --- */
+        .cities-section {
+            padding: 100px 20px;
+            text-align: center;
+            background: #f8fafc;
+            color: #000;
+        }
+
+        .city-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 50px auto;
+        }
+
+        .city-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 30px;
+            border-radius: 15px;
+            transition: var(--transition);
+        }
+
+        .city-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .btn-city-wa {
+            background: #00ff88;
+            color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: block;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        /* --- Floating WhatsApp --- */
+        .float-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 9999;
+        }
+
+        .float-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+
+        .float-green {
+            background: #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .float-dark {
+            background: #000;
+            border: 1px solid #1f2937;
+        }
+
+        .wa-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #ff3e3e;
+            font-size: 10px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fff;
+        }
+
+        /* --- Form Section --- */
+        .form-section {
+            padding: 60px 10%;
+            background: #080d17;
+            gap: 30px;
+        }
+
+        .form-flex {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .form-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .form-card {
+            flex: 1;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            background: #060b13;
+            border: 1px solid #1f2937;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--primary-green);
+        }
+
+        .error-text {
+            color: #ff4d4d;
+            font-size: 11px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary-green);
+            color: #f7f7f7;
+            border: none;
+            padding: 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            background-color: #00e5ff;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7);
+            }
+
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 15px rgba(0, 255, 136, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(0, 255, 136, 0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="bp-header">
+        <div class="header-container">
+            <a href="#" class="logo-b">b</a>
+            <nav class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </nav>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="text-align: right; line-height: 1.2;">
+                    <span style="font-size: 11px; color: var(--text-gray);">OFFICIAL DEALER</span><br>
+                    <b style="font-size: 14px;">0306 2055598</b>
+                </div>
+                <i class="fab fa-whatsapp" style="color: var(--brand-green); font-size: 28px;"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Get Your <span>Betpro Account</span> From Pakistan's #1 Betpro Dealer</h1>
+        <p>Official Betpro account creation in minutes. Instant deposits & withdrawals via JazzCash & EasyPaisa. 24/7
+            WhatsApp support from verified dealers across Pakistan.</p>
+        <div class="hero-btns">
+            <a href="https://wa.me/923062055598" class="btn-main btn-green"><i class="fab fa-whatsapp"></i> Get Betpro
+                ID Now</a>
+            <a href="tel:+923062055598" class="btn-main btn-outline"><i class="fas fa-phone-alt"></i> +923062055598</a>
+        </div>
+        <div
+            style="margin-top: 30px; display: flex; justify-content: center; gap: 20px; font-size: 13px; color: var(--brand-green);">
+            <span><i class="fas fa-check-circle"></i> Verified Dealer</span>
+            <span><i class="fas fa-bolt"></i> Instant Setup</span>
+            <span><i class="fas fa-lock"></i> 100% Safe</span>
+        </div>
+    </section>
+
+    <section class="steps-section">
+        <h2 class="section-title">Get Started in <span>3 Simple Steps</span></h2>
+        <p style="color: var(--text-gray); margin-bottom: 40px;">Start betting in minutes with our quick and easy
+            registration process.</p>
+    </section>
+
+    <section class="risk-section">
+        <span
+            style="background: rgba(0,255,136,0.1); color: #00ff88; padding: 5px 15px; border-radius: 50px; font-size: 12px; font-weight: 700;">IMPORTANT
+            INFORMATION</span>
+        <h2 style="margin: 20px 0;">Risks & <span>Responsible Betting</span></h2>
+        <div class="risk-grid">
+            <div class="risk-card"><i class="fas fa-file-invoice"></i>
+                <h3>Legal Considerations</h3>
+                <p style="font-size: 13px; color: #64748b;">Online betting operates in a gray area in Pakistan. Players
+                    participate at their own risk.</p>
+            </div>
+            <div class="risk-card"><i class="fas fa-user-shield"></i>
+                <h3>Dealer Trust</h3>
+                <p style="font-size: 13px; color: #64748b;">Always choose certified dealers like us to ensure your funds
+                    are safe.</p>
+            </div>
+            <div class="risk-card"><i class="fas fa-exclamation-triangle"></i>
+                <h3>Addiction Risks</h3>
+                <p style="font-size: 13px; color: #64748b;">Betting can be addictive. Set limits and only bet what you
+                    can afford to lose.</p>
+            </div>
+            <div class="risk-card"><i class="fas fa-globe"></i>
+                <h3>No Regulation</h3>
+                <p style="font-size: 13px; color: #64748b;">Unlike licensed platforms, Betpro operates locally without
+                    oversight.</p>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="cities-section">
+        <h2>Betpro Contact Number in <span>All Pakistan Cities</span></h2>
+        <div class="city-grid">
+            <div class="city-card">
+                <h3>Betpro Karachi</h3>
+                <p>0306 2055598</p><a href="#" class="btn-city-wa"><i class="fab fa-whatsapp"></i> WhatsApp Now</a>
+            </div>
+            <div class="city-card">
+                <h3>Betpro Islamabad</h3>
+                <p>0306 2055598</p><a href="#" class="btn-city-wa"><i class="fab fa-whatsapp"></i> WhatsApp Now</a>
+            </div>
+            <div class="city-card">
+                <h3>Betpro Multan</h3>
+                <p>0306 2055598</p><a href="#" class="btn-city-wa"><i class="fab fa-whatsapp"></i> WhatsApp Now</a>
+            </div>
+            <div class="city-card">
+                <h3>Betpro Multan</h3>
+                <p>0306 2055598</p><a href="#" class="btn-city-wa"><i class="fab fa-whatsapp"></i> WhatsApp Now</a>
+            </div>
+            <div class="city-card">
+                <h3>Betpro kpk</h3>
+                <p>0306 2055598</p><a href="#" class="btn-city-wa"><i class="fab fa-whatsapp"></i> WhatsApp Now</a>
+            </div>
+            <div class="city-card">
+                <h3>Betpro Kawalpindi</h3>
+                <p>0306 2055598</p><a href="#" class="btn-city-wa"><i class="fab fa-whatsapp"></i> WhatsApp Now</a>
+            </div>
+            <div class="city-card">
+                <h3>Betpro Quetta</h3>
+                <p>0306 2055598</p><a href="#" class="btn-city-wa"><i class="fab fa-whatsapp"></i> WhatsApp Now</a>
+            </div>
+            <div class="city-card">
+                <h3>Betpro Bahawalpur</h3>
+                <p>0306 2055598</p><a href="#" class="btn-city-wa"><i class="fab fa-whatsapp"></i> WhatsApp Now</a>
+            </div>
+            <div class="city-card">
+                <h3>Betpro Hyderabad</h3>
+                <p>0306 2055598</p><a href="#" class="btn-city-wa"><i class="fab fa-whatsapp"></i> WhatsApp Now</a>
+            </div>
+            <div class="city-card">
+                <h3>Betpro Gujranwala</h3>
+                <p>0306 2055598</p><a href="#" class="btn-city-wa"><i class="fab fa-whatsapp"></i> WhatsApp Now</a>
+            </div>
+            <div class="city-card">
+                <h3>Betpro Sialkot</h3>
+                <p>0306 2055598</p><a href="#" class="btn-city-wa"><i class="fab fa-whatsapp"></i> WhatsApp Now</a>
+            </div>
+            <div class="city-card">
+                <h3>Betpro </h3>
+                <p>0306 2055598</p><a href="#" class="btn-city-wa"><i class="fab fa-whatsapp"></i> WhatsApp Now</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section style="padding: 100px 20px; text-align: center; background: #060b13;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 30px;">Ready to Get Your <span>Betpro Account?</span></h2>
+        <div class="hero-btns">
+            <a href="https://wa.me/923062055598" class="btn-main btn-green"><i class="fab fa-whatsapp"></i> Start
+                Betting Now</a>
+            <a href="tel:+923062055598" class="btn-main btn-outline" style="border-radius: 50px;">+923062055598</a>
+        </div>
+        <div
+            style="margin-top: 30px; display: flex; justify-content: center; gap: 20px; font-size: 13px; color: var(--text-gray);">
+            <span>✓ Free Registration</span>
+            <span>✓ Instant Account</span>
+            <span>✓ 24/7 Support</span>
+        </div>
+    </section>
+    <section class="form-section" id="contact">
+        <div class="container form-flex">
+            <div class="form-info">
+                <span class="section-tag">GET IN TOUCH</span>
+                <h2 style="font-size: 32px; margin-bottom: 20px;">Send Us a <span class="highlight">Message</span></h2>
+                <ul style="list-style: none; color: var(--text-muted);">
+                    <li style="margin-bottom: 15px;"><i class="fas fa-check-circle"
+                            style="color: var(--primary-green);"></i> Instant ID Creation in 5 Minutes</li>
+                    <li style="margin-bottom: 15px;"><i class="fas fa-check-circle"
+                            style="color: var(--primary-green);"></i> Deposits via JazzCash & EasyPaisa</li>
+                    <li style="margin-bottom: 15px;"><i class="fas fa-check-circle"
+                            style="color: var(--primary-green);"></i> 24/7 Verified WhatsApp Support</li>
+                </ul>
+            </div>
+
+            <div class="form-card">
+                <h3 style="text-align: center; margin-bottom: 30px;">Send a Message</h3>
+                <form id="waForm">
+                    <div class="form-group">
+                        <div class="error-text" id="nameError">Please enter your name</div>
+                        <br>
+                        <input type="text" id="name" placeholder="Enter your name">
+
+                    </div>
+                    <br>
+                    <div class="form-group">
+                        <div class="error-text" id="phoneError">Please enter your WhatsApp Number *</div>
+                        <br>
+                        <input type="text" id="phone" placeholder="enter you number">
+                    </div>
+                    <br>
+                    <div class="form-group">
+                        <div class="error-text" id="cityError">Please select your city</div>
+
+                        <br>
+                        <select id="city">
+                            <option value="">Select your city</option>
+                            <option value="Lahore">Lahore</option>
+                            <option value="Karachi">Karachi</option>
+                            <option value="Islamabad">Islamabad</option>
+                        </select>
+                    </div>
+                    <br>
+                    <div class="form-group">
+                        <div class="error-text" id="serviceError">Please select a service</div>
+                        <br>
+                        <select id="service">
+                            <option value="">Select service</option>
+                            <option value="New ID">New Account ID</option>
+                            <option value="Deposit">Deposit Funds</option>
+                            <option value="Withdrawal">Withdrawal Funds</option>
+                        </select>
+                    </div>
+                    <br>
+                    <div class="form-group">
+                        <label>Your Message</label>
+                        <br>
+                        <textarea id="message" rows="3" placeholder="Tell us how we can help you..."></textarea>
+                    </div>
+                    <button type="button" class="submit-btn" onclick="validateAndSend()">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="float-container">
+        <a href="https://wa.me/923062055598" class="float-btn float-green">
+            <i class="fab fa-whatsapp"></i>
+            <span class="wa-count">1</span>
+        </a>
+        <a href="https://wa.me/923062055598" class="float-btn float-dark">
+            <i class="fab fa-whatsapp"></i>
+            <span class="wa-count">1</span>
+        </a>
+    </div>
+    <script>
+        function validateAndSend() {
+            // Get values
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const city = document.getElementById('city').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value.trim();
+
+            let isValid = true;
+
+            // Reset errors
+            document.querySelectorAll('.error-text').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('input, select').forEach(el => el.style.borderColor = '#1f2937');
+
+            // Check validations
+            if (!name) { showError('name'); isValid = false; }
+            if (!phone) { showError('phone'); isValid = false; }
+            if (!city) { showError('city'); isValid = false; }
+            if (!service) { showError('service'); isValid = false; }
+
+            if (isValid) {
+                const waNumber = "923062055598";
+                const text = `*New Betpro Inquiry*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*City:* ${city}%0A*Service:* ${service}%0A*Message:* ${message}`;
+                window.open(`https://wa.me/${waNumber}?text=${text}`, '_blank');
+            }
+        }
+
+        function showError(fieldId) {
+            document.getElementById(fieldId + 'Error').style.display = 'block';
+            document.getElementById(fieldId).style.borderColor = '#ff4d4d';
+        }
+    </script>
+
+</body>
+
+</html>

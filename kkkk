@@ -1,0 +1,224 @@
+/* Responsiveness (For later) */
+@media (max-width: 992px) {
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+    .features-grid { grid-template-columns: 1fr; }
+
+}    
+<div class="container">
+        <div class="section-header">
+            <span class="sub-badge"><i class="fas fa-rocket"></i> GETTING STARTED</span>
+            <h2>Get Started in <span class="highlight-green">3 Simple Steps</span></h2>
+            <p>Start betting in minutes with our quick and easy registration process</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card hover-lift">
+                <span class="step-num">01</span>
+                <div class="icon-box"><i class="fab fa-whatsapp" ></i>
+                </div>
+                <h4>Contact Us on WhatsApp</h4>
+                <p>Click the button above and message our verified dealer on WhatsApp. We reply within minutes, available 24/7.</p>
+            </div>
+
+            <div class="step-card hover-lift">
+                <span class="step-num">02</span>
+                <div class="icon-box"><i class="fas fa-user-check"></i></div>
+                <h4>Get Your Account Created</h4>
+                <p>Your Betpro account is created instantly within 2-5 minutes. No paperwork, no complex verification. Simple WhatsApp registration!</p>
+            </div>
+
+            <div class="step-card hover-lift">
+                <span class="step-num">03</span>
+                <div class="icon-box"><i class="fas fa-money-bill-wave"></i></div>
+                <h4>Deposit & Start Betting</h4>
+                <p>Transfer funds via JazzCash, EasyPaisa, or bank. Start betting on cricket, football, tennis, and live casino games instantly!</p>
+            </div>
+        </div>
+
+        <div class="info-alert hover-lift">
+            <i class="fas fa-info-circle"></i>
+            <p><strong>Important Information:</strong> All deposits and withdrawals are handled by your dealer via WhatsApp. No direct bank integration means complete privacy and instant transaction processing. Minimum deposit typically starts from PKR 500 - 1000.</p>
+        </div>
+    </div>
+</section>
+
+<section class="reviews-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="sub-badge"><i class="fas fa-star"></i> REAL REVIEWS</span>
+            <h2>What <span class="highlight-green">Our Players</span> Say About Us</h2>
+            <p>Real feedback from real players about our dealer service across Pakistan</p>
+        </div>
+
+        <div class="reviews-grid">
+            <div class="review-card hover-lift">
+                <div class="stars">★★★★★</div>
+                <p>"Best Betpro dealer in Pakistan! Got my ID in 5 minutes and withdrawal was processed within 2 minutes via JazzCash. Amazing service!"</p>
+                <div class="reviewer-meta">
+                    <div class="avatar av-blue">AO</div>
+                    <div class="rev-details">
+                        <strong>Ahmed Omar</strong>
+                        <span>Karachi - Regular User</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card hover-lift">
+                <div class="stars">★★★★★</div>
+                <p>"Using this Betpro dealer for 2 years now. Never had issues with deposits or withdrawals. JazzCash and EasyPaisa payments are super convenient."</p>
+                <div class="reviewer-meta">
+                    <div class="avatar av-green">MH</div>
+                    <div class="rev-details">
+                        <strong>Muhammad Hassan</strong>
+                        <span>Lahore - VIP Member</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card hover-lift">
+                <div class="stars">★★★★★</div>
+                <p>"Started with a regular Betpro account, now I'm a dealer myself earning 80% commission. Great opportunity for passive income!"</p>
+                <div class="reviewer-meta">
+                    <div class="avatar av-gold">ZA</div>
+                    <div class="rev-details">
+                        <strong>Zain Ali</strong>
+                        <span>Islamabad - Sub-Dealer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <div class="container">
+        <div class="section-header">
+            <span class="sub-badge"><i class="fas fa-rocket"></i> GETTING STARTED</span>
+            <h2>Get Started in <span class="highlight-green">3 Simple Steps</span></h2>
+            <p>Start betting in minutes with our quick and easy registration process</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card hover-lift">
+                <span class="step-num">01</span>
+                <div class="icon-box"><i class="fab fa-whatsapp" ></i>
+                </div>
+                <h4>Contact Us on WhatsApp</h4>
+                <p>Click the button above and message our verified dealer on WhatsApp. We reply within minutes, available 24/7.</p>
+            </div>
+
+            <div class="step-card hover-lift">
+                <span class="step-num">02</span>
+                <div class="icon-box"><i class="fas fa-user-check"></i></div>
+                <h4>Get Your Account Created</h4>
+                <p>Your Betpro account is created instantly within 2-5 minutes. No paperwork, no complex verification. Simple WhatsApp registration!</p>
+            </div>
+
+            <div class="step-card hover-lift">
+                <span class="step-num">03</span>
+                <div class="icon-box"><i class="fas fa-money-bill-wave"></i></div>
+                <h4>Deposit & Start Betting</h4>
+                <p>Transfer funds via JazzCash, EasyPaisa, or bank. Start betting on cricket, football, tennis, and live casino games instantly!</p>
+            </div>
+        </div>
+
+        <div class="info-alert hover-lift">
+            <i class="fas fa-info-circle"></i>
+            <p><strong>Important Information:</strong> All deposits and withdrawals are handled by your dealer via WhatsApp. No direct bank integration means complete privacy and instant transaction processing. Minimum deposit typically starts from PKR 500 - 1000.</p>
+        </div>
+    </div>
+</section>
+
+<section class="reviews-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="sub-badge"><i class="fas fa-star"></i> REAL REVIEWS</span>
+            <h2>What <span class="highlight-green">Our Players</span> Say About Us</h2>
+            <p>Real feedback from real players about our dealer service across Pakistan</p>
+        </div>
+
+        <div class="reviews-grid">
+            <div class="review-card hover-lift">
+                <div class="stars">★★★★★</div>
+                <p>"Best Betpro dealer in Pakistan! Got my ID in 5 minutes and withdrawal was processed within 2 minutes via JazzCash. Amazing service!"</p>
+                <div class="reviewer-meta">
+                    <div class="avatar av-blue">AO</div>
+                    <div class="rev-details">
+                        <strong>Ahmed Omar</strong>
+                        <span>Karachi - Regular User</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card hover-lift">
+                <div class="stars">★★★★★</div>
+                <p>"Using this Betpro dealer for 2 years now. Never had issues with deposits or withdrawals. JazzCash and EasyPaisa payments are super convenient."</p>
+                <div class="reviewer-meta">
+                    <div class="avatar av-green">MH</div>
+                    <div class="rev-details">
+                        <strong>Muhammad Hassan</strong>
+                        <span>Lahore - VIP Member</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card hover-lift">
+                <div class="stars">★★★★★</div>
+                <p>"Started with a regular Betpro account, now I'm a dealer myself earning 80% commission. Great opportunity for passive income!"</p>
+                <div class="reviewer-meta">
+                    <div class="avatar av-gold">ZA</div>
+                    <div class="rev-details">
+                        <strong>Zain Ali</strong>
+                        <span>Islamabad - Sub-Dealer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">
+                    <h2>BetPro<span>.pk</span></h2>
+                    <p>Pakistan's most trusted dealer network. Providing professional exchange services, instant deposits, and 24/7 withdrawal support across the nation.</p>
+                </div>
+                <div class="footer-links">
+                    <h4 style="color:white">Quick Links</h4>
+                    <ul style="list-style:none; padding:0;">
+                        <li><a href="#" style="color:#64748b; text-decoration:none">Privacy Policy</a></li>
+                        <li><a href="#" style="color:#64748b; text-decoration:none">Terms & Conditions</a></li>
+                        <li><a href="#" style="color:#64748b; text-decoration:none">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 style="color:white">Trusted Payments</h4>
+                    <p>JazzCash, EasyPaisa, SadaPay, and all major Pakistani Banks supported.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Betprodealers.pk | Design & Development by Muhammad Shayan</p>
+            </div>
+        </div>
+    </footer>
+<nav class="navbar">
+            <div class="logo">
+                <a href="/">
+                    <div class="logo-circle">b</div>
+                </a>
+            </div>
+
+            <div class="nav-links">
+                <a href="#" class="nav-item">Home</a>
+            </div>
+
+            <a href="https://wa.me/923062055598?text=Hello,%20I%20want%20to%20get%20an%20ID" class="contact-info" target="_blank">
+                <i class="fab fa-whatsapp ws-icon"></i>
+                <div class="contact-text">
+                    <span class="label">OFFICIAL DEALER</span>
+                    <span class="number">0306 2055598</span>
+                </div>
+            </a>
+        </nav>
