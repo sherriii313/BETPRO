@@ -323,88 +323,146 @@
             border: 2px solid #fff;
         }
 
-        /* --- Form Section --- */
-        .form-section {
-            padding: 60px 10%;
-            background: #080d17;
-            gap: 30px;
-        }
-
-        .form-flex {
-            display: flex;
-            gap: 5px;
-            flex-wrap: wrap;
-        }
-
-        .form-info {
-            flex: 1;
-            min-width: 300px;
-        }
-
-        .form-card {
-            flex: 1;
-            background: var(--card-bg);
-            padding: 40px;
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-            text-align: left;
-        }
-
-        label {
-            display: block;
-            font-size: 12px;
-            font-weight: 600;
+        erify-btn {
+            background: #1f2937;
             color: white;
-            margin-bottom: 8px;
-        }
-
-        input,
-        select,
-        textarea {
-            width: 100%;
-            padding: 14px;
-            background: #060b13;
-            border: 1px solid #1f2937;
+            padding: 10px 20px;
             border-radius: 8px;
-            color: white;
-            outline: none;
+            text-decoration: none;
+            font-weight: 700;
         }
+      
+   .contact-section {
+    padding: 80px 20px;
+    display: flex;
+    justify-content: center;
+}
 
-        input:focus {
-            border-color: var(--primary-green);
-        }
+.container {
+    max-width: 1100px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 50px;
+    align-items: center;
+}
 
-        .error-text {
-            color: #ff4d4d;
-            font-size: 11px;
-            margin-top: 5px;
-            display: none;
-        }
+/* Left Content */
+.badge {
+    color: #1ed760;
+    border: 1px solid #1ed760;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
 
-        .submit-btn {
-            width: 100%;
-            background: var(--primary-green);
-            color: #f7f7f7;
-            border: none;
-            padding: 16px;
-            border-radius: 8px;
-            font-weight: 800;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+.contact-info h1 {
+    font-size: 42px;
+    margin: 20px 0;
+}
 
-        .submit-btn:hover {
-            opacity: 0.9;
-            transform: translateY(-2px);
-            background-color: #00e5ff;
-        }
+.contact-info h1 span {
+    color: #1ed760;
+}
 
-        /* --- Animations --- */
+.contact-info p {
+    color: #a0a0a0;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.features-list {
+    list-style: none;
+}
+
+.features-list li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #222;
+    padding-bottom: 10px;
+}
+
+.features-list i {
+    color: #1ed760;
+    margin-right: 15px;
+}
+
+/* Right Form Card */
+.contact-form-card {
+    background: #151a21;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #2a2f35;
+}
+
+.contact-form-card h3 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #ddd;
+}
+
+.input-group input, 
+.input-group select, 
+.input-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: #1c2229;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+}
+
+.input-group input:focus, 
+.input-group select:focus, 
+.input-group textarea:focus {
+    border-color: #1ed760;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background: #1ed760;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    background: #19bd54;
+}
+
+    @media (max-width: 680px) {
+      .contact-card {
+        padding: 28px 20px;
+      }
+      .main-title {
+        font-size: 1.7rem;
+      }
+      .options-group {
+        gap: 14px;
+      }
+      .option-item {
+        padding: 4px 14px;
+      }
+    }
+     /* --- Animations --- */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -439,7 +497,12 @@
                 display: none;
             }
         }
-    </style>
+    
+  </style>
+
+
+
+       
 </head>
 
 <body>
@@ -585,115 +648,99 @@
             <span>✓ 24/7 Support</span>
         </div>
     </section>
-    <section class="form-section" id="contact">
-        <div class="container form-flex">
-            <div class="form-info">
-                <span class="section-tag">GET IN TOUCH</span>
-                <h2 style="font-size: 32px; margin-bottom: 20px;">Send Us a <span class="highlight">Message</span></h2>
-                <ul style="list-style: none; color: var(--text-muted);">
-                    <li style="margin-bottom: 15px;"><i class="fas fa-check-circle"
-                            style="color: var(--primary-green);"></i> Instant ID Creation in 5 Minutes</li>
-                    <li style="margin-bottom: 15px;"><i class="fas fa-check-circle"
-                            style="color: var(--primary-green);"></i> Deposits via JazzCash & EasyPaisa</li>
-                    <li style="margin-bottom: 15px;"><i class="fas fa-check-circle"
-                            style="color: var(--primary-green);"></i> 24/7 Verified WhatsApp Support</li>
-                </ul>
-            </div>
-
-            <div class="form-card">
-                <h3 style="text-align: center; margin-bottom: 30px;">Send a Message</h3>
-                <form id="waForm">
-                    <div class="form-group">
-                        <div class="error-text" id="nameError">Please enter your name</div>
-                        <br>
-                        <input type="text" id="name" placeholder="Enter your name">
-
-                    </div>
-                    <br>
-                    <div class="form-group">
-                        <div class="error-text" id="phoneError">Please enter your WhatsApp Number *</div>
-                        <br>
-                        <input type="text" id="phone" placeholder="enter you number">
-                    </div>
-                    <br>
-                    <div class="form-group">
-                        <div class="error-text" id="cityError">Please select your city</div>
-
-                        <br>
-                        <select id="city">
-                            <option value="">Select your city</option>
-                            <option value="Lahore">Lahore</option>
-                            <option value="Karachi">Karachi</option>
-                            <option value="Islamabad">Islamabad</option>
-                        </select>
-                    </div>
-                    <br>
-                    <div class="form-group">
-                        <div class="error-text" id="serviceError">Please select a service</div>
-                        <br>
-                        <select id="service">
-                            <option value="">Select service</option>
-                            <option value="New ID">New Account ID</option>
-                            <option value="Deposit">Deposit Funds</option>
-                            <option value="Withdrawal">Withdrawal Funds</option>
-                        </select>
-                    </div>
-                    <br>
-                    <div class="form-group">
-                        <label>Your Message</label>
-                        <br>
-                        <textarea id="message" rows="3" placeholder="Tell us how we can help you..."></textarea>
-                    </div>
-                    <button type="button" class="submit-btn" onclick="validateAndSend()">Send Message</button>
-                </form>
-            </div>
+<section class="contact-section">
+    <div class="container">
+        <div class="contact-info">
+            <span class="badge">GET IN TOUCH</span>
+            <h1>Send Us a <span>Message</span></h1>
+            <p>Have questions about Betpro account? Want to become a dealer? Need help with deposits or withdrawals? Fill out the form and our team will respond within minutes.</p>
+            
+            <ul class="features-list">
+                <li><i class="fas fa-check"></i> Instant Betpro ID creation in 5 minutes</li>
+                <li><i class="fas fa-check"></i> Fast deposits via JazzCash & EasyPaisa</li>
+                <li><i class="fas fa-check"></i> Quick withdrawals within 30 minutes</li>
+                <li><i class="fas fa-check"></i> 24/7 WhatsApp support available</li>
+                <li><i class="fas fa-check"></i> 100% Trusted dealer since 2018</li>
+            </ul>
         </div>
-    </section>
 
+        <div class="contact-form-card">
+            <h3>Send a Message</h3>
+            <form id="whatsappForm">
+                <div class="input-group">
+                    <label>Your Name *</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
 
-    <div class="float-container">
-        <a href="https://wa.me/923062055598" class="float-btn float-green">
-            <i class="fab fa-whatsapp"></i>
-            <span class="wa-count">1</span>
-        </a>
-        <a href="https://wa.me/923062055598" class="float-btn float-dark">
-            <i class="fab fa-whatsapp"></i>
-            <span class="wa-count">1</span>
-        </a>
+                <div class="input-group">
+                    <label>WhatsApp Number *</label>
+                    <input type="tel" id="number" placeholder="03XX XXXXXXX" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Your City *</label>
+                    <select id="city" required>
+                        <option value="" disabled selected>Select your city</option>
+                        <option value="Karachi">Karachi</option>
+                        <option value="Lahore">Lahore</option>
+                        <option value="Islamabad">Islamabad</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Service Required *</label>
+                    <select id="service" required>
+                        <option value="" disabled selected>Select service</option>
+                        <option value="New ID">New ID</option>
+                        <option value="Deposit">Deposit</option>
+                        <option value="Withdraw">Withdraw</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Your Message</label>
+                    <textarea id="message" rows="4" placeholder="Tell us how we can help you..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
     </div>
-    <script>
-        function validateAndSend() {
-            // Get values
-            const name = document.getElementById('name').value.trim();
-            const phone = document.getElementById('phone').value.trim();
-            const city = document.getElementById('city').value;
-            const service = document.getElementById('service').value;
-            const message = document.getElementById('message').value.trim();
+</section>
 
-            let isValid = true;
+<script>
+    document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+    e.preventDefault();
 
-            // Reset errors
-            document.querySelectorAll('.error-text').forEach(el => el.style.display = 'none');
-            document.querySelectorAll('input, select').forEach(el => el.style.borderColor = '#1f2937');
+    // Fetch values
+    const name = document.getElementById('name').value.trim();
+    const number = document.getElementById('number').value.trim();
+    const city = document.getElementById('city').value;
+    const service = document.getElementById('service').value;
+    const message = document.getElementById('message').value.trim();
 
-            // Check validations
-            if (!name) { showError('name'); isValid = false; }
-            if (!phone) { showError('phone'); isValid = false; }
-            if (!city) { showError('city'); isValid = false; }
-            if (!service) { showError('service'); isValid = false; }
+    // Basic Validation (HTML required attribute handles most, but this is extra safety)
+    if (!name || !number || !city || !service) {
+        alert("Please fill all required fields!");
+        return;
+    }
 
-            if (isValid) {
-                const waNumber = "923062055598";
-                const text = `*New Betpro Inquiry*%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A*City:* ${city}%0A*Service:* ${service}%0A*Message:* ${message}`;
-                window.open(`https://wa.me/${waNumber}?text=${text}`, '_blank');
-            }
-        }
+    // Target WhatsApp Number
+    const targetNumber = "923062055598";  
 
-        function showError(fieldId) {
-            document.getElementById(fieldId + 'Error').style.display = 'block';
-            document.getElementById(fieldId).style.borderColor = '#ff4d4d';
-        }
-    </script>
+    // Create Message Template
+    const text = `*New Message from Website*%0A%0A` +
+                 `*Name:* ${name}%0A` +
+                 `*WhatsApp:* ${number}%0A` +
+                 `*City:* ${city}%0A` +
+                 `*Service:* ${service}%0A` +
+                 `*Message:* ${message}`;
+
+    // Open WhatsApp
+    const wpUrl = `https://wa.me/${targetNumber}?text=${text}`;
+    window.open(wpUrl, '_blank');
+});
+</script>       
 
 </body>
 
